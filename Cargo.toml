@@ -3,4 +3,8 @@ name = "verbose_programming_language_suitable_for_programmers_of_all_experience_
 version = "0.1.0"
 edition = "2024"
 
+[build-dependencies]
+lalrpop = "0.23.1"
+
 [dependencies]
+lalrpop-util = { version = "0.23.1", features = ["lexer", "unicode"] }
