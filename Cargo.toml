@@ -1,0 +1,6 @@
+[package]
+name = "verbose_programming_language_suitable_for_programmers_of_all_experience_levels"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
