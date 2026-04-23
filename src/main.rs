@@ -5,7 +5,7 @@ use lalrpop_util::lalrpop_mod;
 lalrpop_mod!(
     #[allow(clippy::ptr_arg)]
     #[rustfmt::skip]
-    verbose_programming_language_suitable_for_programmers_of_all_experience_levels
+    vplsfpoael
 );
 
 use interpreter::Interpreter;
@@ -45,7 +45,7 @@ else
 end;
 "#;
 
-    let parser = verbose_programming_language_suitable_for_programmers_of_all_experience_levels::ProgramParser::new();
+    let parser = vplsfpoael::ProgramParser::new();
     let program = parser.parse(source).unwrap_or_else(|e| {
         eprintln!("Parse error: {e}");
         std::process::exit(1);
