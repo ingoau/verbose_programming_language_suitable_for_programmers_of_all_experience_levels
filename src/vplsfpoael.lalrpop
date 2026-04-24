@@ -43,14 +43,14 @@ Compare: Expr = {
 };
 
 AddSub: Expr = {
-    <l:AddSub> "+" <r:MulDiv> => Expr::BinOp(Box::new(l), Op::Add, Box::new(r)),
-    <l:AddSub> "-" <r:MulDiv> => Expr::BinOp(Box::new(l), Op::Sub, Box::new(r)),
+    <l:AddSub> "add_to" <r:MulDiv> => Expr::BinOp(Box::new(l), Op::Add, Box::new(r)),
+    <l:AddSub> "subtract_from" <r:MulDiv> => Expr::BinOp(Box::new(l), Op::Sub, Box::new(r)),
     <e:MulDiv> => e,
 };
 
 MulDiv: Expr = {
-    <l:MulDiv> "*" <r:Atom> => Expr::BinOp(Box::new(l), Op::Mul, Box::new(r)),
-    <l:MulDiv> "/" <r:Atom> => Expr::BinOp(Box::new(l), Op::Div, Box::new(r)),
+    <l:MulDiv> "multiply_by" <r:Atom> => Expr::BinOp(Box::new(l), Op::Mul, Box::new(r)),
+    <l:MulDiv> "divide_by" <r:Atom> => Expr::BinOp(Box::new(l), Op::Div, Box::new(r)),
     <e:Atom> => e,
 };
 

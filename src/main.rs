@@ -13,20 +13,20 @@ use interpreter::Interpreter;
 fn main() {
     let source = r#"
 define_reusable_block_of_code greet(name)
-    write_text_to_terminal "Hello, " + name + "!" end_line
+    write_text_to_terminal "Hello, " add_to name add_to "!" end_line
 end end_line
 
 greet("world") end_line
 
 x = 10 end_line
 y = 3 end_line
-write_text_to_terminal x + y end_line
+write_text_to_terminal x add_to y end_line
 
 define_reusable_block_of_code factorial(n)
     if n < 2 then
         return 1 end_line
     end end_line
-    return n * factorial(n - 1) end_line
+    return n multiply_by factorial(n subtract_from 1) end_line
 end end_line
 
 result = factorial(5) end_line
@@ -35,7 +35,7 @@ write_text_to_terminal result end_line
 i = 1 end_line
 while i < 6 do
     write_text_to_terminal i end_line
-    i = i + 1 end_line
+    i = i add_to 1 end_line
 end end_line
 
 if 10 > 5 then
