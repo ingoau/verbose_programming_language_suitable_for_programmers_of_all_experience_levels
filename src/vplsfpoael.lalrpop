@@ -13,7 +13,7 @@ pub Program: Vec<Statement> = {
 };
 
 SemiStatement: Statement = {
-    <s:Statement> ";" => s,
+    <s:Statement> " end_line" => s,
 };
 
 Statement: Statement = {

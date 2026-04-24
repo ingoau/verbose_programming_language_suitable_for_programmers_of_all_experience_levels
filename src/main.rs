@@ -13,36 +13,36 @@ use interpreter::Interpreter;
 fn main() {
     let source = r#"
 def greet(name)
-    puts "Hello, " + name + "!";
-end;
+    puts "Hello, " + name + "!" end_line
+end end_line
 
-greet("world");
+greet("world") end_line
 
-x = 10;
-y = 3;
-puts x + y;
+x = 10 end_line
+y = 3 end_line
+puts x + y end_line
 
 def factorial(n)
     if n < 2 then
-        return 1;
-    end;
-    return n * factorial(n - 1);
-end;
+        return 1 end_line
+    end end_line
+    return n * factorial(n - 1) end_line
+end end_line
 
-result = factorial(5);
-puts result;
+result = factorial(5) end_line
+puts result end_line
 
-i = 1;
+i = 1 end_line
 while i < 6 do
-    puts i;
-    i = i + 1;
-end;
+    puts i end_line
+    i = i + 1 end_line
+end end_line
 
 if 10 > 5 then
-    puts "ten is greater";
+    puts "ten is greater" end_line
 else
-    puts "this won't print";
-end;
+    puts "this won't print" end_line
+end end_line
 "#;
 
     let parser = vplsfpoael::ProgramParser::new();
