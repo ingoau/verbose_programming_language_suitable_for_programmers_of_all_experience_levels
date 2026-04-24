@@ -14,7 +14,7 @@ fn main() {
     let source = r#"
 define_reusable_block_of_code greet(name)
     write_text_to_terminal "Hello, " add_to name add_to "!" end_line
-end end_line
+end_reusable_block_of_code end_line
 
 greet("world") end_line
 
@@ -27,7 +27,7 @@ define_reusable_block_of_code factorial(n)
         return 1 end_line
     end_check_if_value_is_true_or_false end_line
     return n multiply_by factorial(n subtract_from 1) end_line
-end end_line
+end_reusable_block_of_code end_line
 
 result = factorial(5) end_line
 write_text_to_terminal result end_line
