@@ -13,14 +13,14 @@ use interpreter::Interpreter;
 fn main() {
     let source = r#"
 define_reusable_block_of_code greet(name)
-    puts "Hello, " + name + "!" end_line
+    write_text_to_terminal "Hello, " + name + "!" end_line
 end end_line
 
 greet("world") end_line
 
 x = 10 end_line
 y = 3 end_line
-puts x + y end_line
+write_text_to_terminal x + y end_line
 
 define_reusable_block_of_code factorial(n)
     if n < 2 then
@@ -30,18 +30,18 @@ define_reusable_block_of_code factorial(n)
 end end_line
 
 result = factorial(5) end_line
-puts result end_line
+write_text_to_terminal result end_line
 
 i = 1 end_line
 while i < 6 do
-    puts i end_line
+    write_text_to_terminal i end_line
     i = i + 1 end_line
 end end_line
 
 if 10 > 5 then
-    puts "ten is greater" end_line
+    write_text_to_terminal "ten is greater" end_line
 else
-    puts "this won't print" end_line
+    write_text_to_terminal "this won't print" end_line
 end end_line
 "#;
 
