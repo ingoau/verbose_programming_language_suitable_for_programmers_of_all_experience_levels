@@ -39,8 +39,8 @@ Expr: Expr = {
 };
 
 Compare: Expr = {
-    <l:Compare> "<" <r:AddSub> => Expr::BinOp(Box::new(l), Op::Lt, Box::new(r)),
-    <l:Compare> ">" <r:AddSub> => Expr::BinOp(Box::new(l), Op::Gt, Box::new(r)),
+    <l:Compare> "is_less_than" <r:AddSub> => Expr::BinOp(Box::new(l), Op::Lt, Box::new(r)),
+    <l:Compare> "is_greater_than" <r:AddSub> => Expr::BinOp(Box::new(l), Op::Gt, Box::new(r)),
     <e:AddSub> => e,
 };
 
