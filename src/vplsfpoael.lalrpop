@@ -37,8 +37,6 @@ Statement: Statement = {
 Expr: Expr = {
     <l:Expr> "==" <r:Compare> => Expr::BinOp(Box::new(l), Op::Eq, Box::new(r)),
     <e:Compare> => e,
-    "send_get_network_request" <e:Expr> => Expr::SendGetRequest(Box::new(e)),
-    "send_post_network_request" <e:Expr> => Expr::SendPostRequest(Box::new(e)),
 };
 
 Compare: Expr = {
@@ -56,6 +54,12 @@ AddSub: Expr = {
 MulDiv: Expr = {
     <l:MulDiv> "multiply_by" <r:Atom> => Expr::BinOp(Box::new(l), Op::Mul, Box::new(r)),
     <l:MulDiv> "divide_by" <r:Atom> => Expr::BinOp(Box::new(l), Op::Div, Box::new(r)),
+    <e:Prefix> => e,
+};
+
+Prefix: Expr = {
+    "send_get_network_request" <r:Prefix> => Expr::SendGetRequest(Box::new(r)),
+    "send_post_network_request" <r:Prefix> => Expr::SendPostRequest(Box::new(r)),
     <e:Atom> => e,
 };
 
