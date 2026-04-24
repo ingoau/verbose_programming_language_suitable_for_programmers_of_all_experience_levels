@@ -12,7 +12,7 @@ use interpreter::Interpreter;
 
 fn main() {
     let source = r#"
-def greet(name)
+define_reusable_block_of_code greet(name)
     puts "Hello, " + name + "!" end_line
 end end_line
 
@@ -22,7 +22,7 @@ x = 10 end_line
 y = 3 end_line
 puts x + y end_line
 
-def factorial(n)
+define_reusable_block_of_code factorial(n)
     if n < 2 then
         return 1 end_line
     end end_line

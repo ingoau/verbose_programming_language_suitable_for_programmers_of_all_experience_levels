@@ -25,7 +25,7 @@ Statement: Statement = {
         Statement::If(cond, body, Some(else_body)),
     "while" <cond:Expr> "do" <body:SemiStatement+> "end" =>
         Statement::While(cond, body),
-    "def" <name:Ident> "(" <params:Comma<Ident>> ")" <body:SemiStatement+> "end" =>
+    "define_reusable_block_of_code" <name:Ident> "(" <params:Comma<Ident>> ")" <body:SemiStatement+> "end" =>
         Statement::Def(name, params, body),
     "return" <e:Expr> => Statement::Return(e),
     <e:Expr> => Statement::ExprStatement(e),
