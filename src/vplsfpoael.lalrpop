@@ -5,7 +5,6 @@ grammar;
 match {
     r"\s*" => {},
     r"start_single_line_comment [^\n]*" => {},
-    r"start_multi_line_comment[\s\S]*?end_multi_line_comment" => {},
     _,
 }
 
