@@ -18,8 +18,8 @@ end_reusable_block_of_code end_line
 
 greet("world") end_line
 
-x = 10 end_line
-y = 3 end_line
+set_variable x to_value 10 end_line
+set_variable y to_value 3 end_line
 write_text_to_terminal x add_to y end_line
 
 define_reusable_block_of_code factorial(n)
@@ -29,13 +29,13 @@ define_reusable_block_of_code factorial(n)
     return n multiply_by factorial(n subtract_from 1) end_line
 end_reusable_block_of_code end_line
 
-result = factorial(5) end_line
+set_variable result to_value factorial(5) end_line
 write_text_to_terminal result end_line
 
-i = 1 end_line
+set_variable i to_value 1 end_line
 repeat_while i < 6 is_true
     write_text_to_terminal i end_line
-    i = i add_to 1 end_line
+    set_variable i to_value i add_to 1 end_line
 end_repeating_while_value_is_true end_line
 
 check_if_value_is_true_or_false 10 > 5 if_value_is_true
