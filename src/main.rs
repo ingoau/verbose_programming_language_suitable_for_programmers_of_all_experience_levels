@@ -33,10 +33,10 @@ result = factorial(5) end_line
 write_text_to_terminal result end_line
 
 i = 1 end_line
-while i < 6 do
+repeat_while i < 6 is_true
     write_text_to_terminal i end_line
     i = i add_to 1 end_line
-end end_line
+end_repeating_while_value_is_true end_line
 
 check_if_value_is_true_or_false 10 > 5 if_value_is_true
     write_text_to_terminal "ten is greater" end_line

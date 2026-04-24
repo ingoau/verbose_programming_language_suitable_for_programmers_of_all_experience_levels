@@ -23,7 +23,7 @@ Statement: Statement = {
         Statement::If(cond, body, None),
     "check_if_value_is_true_or_false" <cond:Expr> "if_value_is_true" <body:SemiStatement+> "if_value_is_false" <else_body:SemiStatement+> "end_check_if_value_is_true_or_false" =>
         Statement::If(cond, body, Some(else_body)),
-    "while" <cond:Expr> "do" <body:SemiStatement+> "end" =>
+    "repeat_while" <cond:Expr> "is_true" <body:SemiStatement+> "end_repeating_while_value_is_true" =>
         Statement::While(cond, body),
     "define_reusable_block_of_code" <name:Ident> "(" <params:Comma<Ident>> ")" <body:SemiStatement+> "end" =>
         Statement::Def(name, params, body),
