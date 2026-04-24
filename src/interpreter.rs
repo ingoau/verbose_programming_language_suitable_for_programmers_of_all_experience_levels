@@ -62,6 +62,14 @@ impl Interpreter {
                 // Do nothing
                 Ok(None)
             }
+            Statement::SendGetRequest(expr) => {
+                // Todo: Send GET request
+                Ok(None)
+            }
+            Statement::SendPostRequest(expr) => {
+                // Todo: Send POST request
+                Ok(None)
+            }
             Statement::Assign(name, expr) => {
                 let val = self.eval_expr(expr)?;
                 self.variables.insert(name.clone(), val);

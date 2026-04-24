@@ -23,6 +23,8 @@ pub enum Op {
 pub enum Statement {
     Puts(Expr),
     Nothing(),
+    SendGetRequest(Expr),
+    SendPostRequest(Expr),
     Assign(String, Expr),
     If(Expr, Vec<Statement>, Option<Vec<Statement>>),
     While(Expr, Vec<Statement>),
@@ -31,4 +33,3 @@ pub enum Statement {
     Return(Expr),
     ExprStatement(Expr),
 }
-
