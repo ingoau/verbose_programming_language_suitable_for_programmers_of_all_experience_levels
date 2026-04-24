@@ -62,14 +62,6 @@ impl Interpreter {
                 // Do nothing
                 Ok(None)
             }
-            Statement::SendGetRequest(expr) => {
-                // Todo: Send GET request
-                Ok(None)
-            }
-            Statement::SendPostRequest(expr) => {
-                // Todo: Send POST request
-                Ok(None)
-            }
             Statement::Assign(name, expr) => {
                 let val = self.eval_expr(expr)?;
                 self.variables.insert(name.clone(), val);
@@ -161,6 +153,26 @@ impl Interpreter {
                     args.iter().map(|a| self.eval_expr(a)).collect();
                 let evaluated_args = evaluated_args?;
                 self.call_function(name, evaluated_args)
+            }
+            Expr::SendGetRequest(expr) => {
+                let url = self.eval_expr(expr)?;
+                let body = ureq::get(url.to_string())
+                    .call()
+                    .expect("Network request failed")
+                    .body_mut()
+                    .read_to_string()
+                    .expect("Failed to read response body");
+                Ok(Value::StringVal(body))
+            }
+            Expr::SendPostRequest(expr) => {
+                let url = self.eval_expr(expr)?;
+                let body = ureq::post(url.to_string())
+                    .send_empty()
+                    .expect("Network request failed")
+                    .body_mut()
+                    .read_to_string()
+                    .expect("Failed to read response body");
+                Ok(Value::StringVal(body))
             }
         }
     }

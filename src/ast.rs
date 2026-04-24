@@ -6,6 +6,8 @@ pub enum Expr {
     Variable(String),
     BinOp(Box<Expr>, Op, Box<Expr>),
     Call(String, Vec<Expr>),
+    SendGetRequest(Box<Expr>),
+    SendPostRequest(Box<Expr>),
 }
 
 #[derive(Clone)]
@@ -23,8 +25,6 @@ pub enum Op {
 pub enum Statement {
     Puts(Expr),
     Nothing(),
-    SendGetRequest(Expr),
-    SendPostRequest(Expr),
     Assign(String, Expr),
     If(Expr, Vec<Statement>, Option<Vec<Statement>>),
     While(Expr, Vec<Statement>),
