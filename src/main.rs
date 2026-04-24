@@ -23,9 +23,9 @@ y = 3 end_line
 write_text_to_terminal x add_to y end_line
 
 define_reusable_block_of_code factorial(n)
-    if n < 2 then
+    check_if_value_is_true_or_false n < 2 if_value_is_true
         return 1 end_line
-    end end_line
+    end_check_if_value_is_true_or_false end_line
     return n multiply_by factorial(n subtract_from 1) end_line
 end end_line
 
@@ -38,11 +38,11 @@ while i < 6 do
     i = i add_to 1 end_line
 end end_line
 
-if 10 > 5 then
+check_if_value_is_true_or_false 10 > 5 if_value_is_true
     write_text_to_terminal "ten is greater" end_line
-else
+if_value_is_false
     write_text_to_terminal "this won't print" end_line
-end end_line
+end_check_if_value_is_true_or_false end_line
 "#;
 
     let parser = vplsfpoael::ProgramParser::new();

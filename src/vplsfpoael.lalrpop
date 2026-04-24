@@ -19,9 +19,9 @@ SemiStatement: Statement = {
 Statement: Statement = {
     "write_text_to_terminal" <e:Expr> => Statement::Puts(e),
     <name:Ident> "=" <e:Expr> => Statement::Assign(name, e),
-    "if" <cond:Expr> "then" <body:SemiStatement+> "end" =>
+    "check_if_value_is_true_or_false" <cond:Expr> "if_value_is_true" <body:SemiStatement+> "end_check_if_value_is_true_or_false" =>
         Statement::If(cond, body, None),
-    "if" <cond:Expr> "then" <body:SemiStatement+> "else" <else_body:SemiStatement+> "end" =>
+    "check_if_value_is_true_or_false" <cond:Expr> "if_value_is_true" <body:SemiStatement+> "if_value_is_false" <else_body:SemiStatement+> "end_check_if_value_is_true_or_false" =>
         Statement::If(cond, body, Some(else_body)),
     "while" <cond:Expr> "do" <body:SemiStatement+> "end" =>
         Statement::While(cond, body),
