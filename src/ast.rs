@@ -22,6 +22,7 @@ pub enum Op {
 #[derive(Clone)]
 pub enum Statement {
     Puts(Expr),
+    Nothing(),
     Assign(String, Expr),
     If(Expr, Vec<Statement>, Option<Vec<Statement>>),
     While(Expr, Vec<Statement>),

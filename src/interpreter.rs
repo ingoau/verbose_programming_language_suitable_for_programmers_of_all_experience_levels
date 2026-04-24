@@ -58,6 +58,10 @@ impl Interpreter {
                 println!("{val}");
                 Ok(None)
             }
+            Statement::Nothing() => {
+                // Do nothing
+                Ok(None)
+            }
             Statement::Assign(name, expr) => {
                 let val = self.eval_expr(expr)?;
                 self.variables.insert(name.clone(), val);
