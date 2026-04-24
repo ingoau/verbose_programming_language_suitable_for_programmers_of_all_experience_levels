@@ -94,6 +94,20 @@ impl Interpreter {
                 }
                 Ok(None)
             }
+            Statement::Until(cond, body) => {
+                loop {
+                    let val = self.eval_expr(cond)?;
+                    if self.is_truthy(&val) {
+                        break;
+                    }
+                    for s in body {
+                        if let Some(ret) = self.exec_statement(s)? {
+                            return Ok(Some(ret));
+                        }
+                    }
+                }
+                Ok(None)
+            }
             Statement::Def(name, params, body) => {
                 self.functions.insert(
                     name.clone(),

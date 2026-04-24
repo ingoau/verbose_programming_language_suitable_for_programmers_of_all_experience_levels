@@ -25,6 +25,8 @@ Statement: Statement = {
         Statement::If(cond, body, Some(else_body)),
     "repeat_while" <cond:Expr> "is_true" <body:SemiStatement+> "end_repeating_while_value_is_true" =>
         Statement::While(cond, body),
+    "repeat_while" <cond:Expr> "is_false" <body:SemiStatement+> "end_repeating_while_value_is_false" =>
+        Statement::Until(cond, body),
     "define_reusable_block_of_code" <name:Ident> "(" <params:Comma<Ident>> ")" <body:SemiStatement+> "end" =>
         Statement::Def(name, params, body),
     "return" <e:Expr> => Statement::Return(e),

@@ -25,6 +25,7 @@ pub enum Statement {
     Assign(String, Expr),
     If(Expr, Vec<Statement>, Option<Vec<Statement>>),
     While(Expr, Vec<Statement>),
+    Until(Expr, Vec<Statement>),
     Def(String, Vec<String>, Vec<Statement>),
     Return(Expr),
     ExprStatement(Expr),
