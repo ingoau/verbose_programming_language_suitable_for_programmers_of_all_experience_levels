@@ -4,7 +4,7 @@ grammar;
 
 match {
     r"\s*" => {},
-    r"start_single_line_comment [^\n]*" => {},
+    r"single_line_comment [^\n]*" => {},
     _,
 }
 
