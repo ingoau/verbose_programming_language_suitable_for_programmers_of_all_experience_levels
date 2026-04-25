@@ -29,6 +29,7 @@ pub enum Statement {
     If(Expr, Vec<Statement>, Option<Vec<Statement>>),
     While(Expr, Vec<Statement>),
     Until(Expr, Vec<Statement>),
+    Forever(Vec<Statement>),
     Def(String, Vec<String>, Vec<Statement>),
     Return(Expr),
     ExprStatement(Expr),

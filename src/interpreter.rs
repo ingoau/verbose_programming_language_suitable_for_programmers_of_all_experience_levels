@@ -112,6 +112,13 @@ impl Interpreter {
                 }
                 Ok(None)
             }
+            Statement::Forever(body) => loop {
+                for s in body {
+                    if let Some(ret) = self.exec_statement(s)? {
+                        return Ok(Some(ret));
+                    }
+                }
+            },
             Statement::Def(name, params, body) => {
                 self.functions.insert(
                     name.clone(),
