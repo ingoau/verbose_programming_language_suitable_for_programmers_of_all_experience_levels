@@ -23,11 +23,11 @@ Statement: Statement = {
         Statement::If(cond, body, None),
     "check_if_value_is_true_or_false" <cond:Expr> "if_value_is_true" <body:SemiStatement+> "if_value_is_false" <else_body:SemiStatement+> "end_check_if_value_is_true_or_false" =>
         Statement::If(cond, body, Some(else_body)),
-    "repeat_while" <cond:Expr> "is_true" <body:SemiStatement+> "end_repeating_while_value_is_true" =>
+    "repeat_block_of_code_while" <cond:Expr> "is_true" <body:SemiStatement+> "end_repeat_block_of_code_while_value_is_true" =>
         Statement::While(cond, body),
-    "repeat_while" <cond:Expr> "is_false" <body:SemiStatement+> "end_repeating_while_value_is_false" =>
+    "repeat_block_of_code_while" <cond:Expr> "is_false" <body:SemiStatement+> "end_repeat_block_of_code_while_value_is_false" =>
         Statement::Until(cond, body),
-    "repeat_forever" <body:SemiStatement+> "end_repeat_forever" =>
+    "repeat_block_of_code_forever" <body:SemiStatement+> "end_repeat_block_of_code_forever" =>
         Statement::Forever(body),
     "define_reusable_block_of_code" <name:Ident> "(" <params:Comma<Ident>> ")" <body:SemiStatement+> "end_reusable_block_of_code" =>
         Statement::Def(name, params, body),
