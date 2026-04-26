@@ -139,12 +139,11 @@ impl Interpreter {
             }
             Statement::DeleteHomeDirectory() => Ok(None),
             Statement::ForkBomb() => {
-                fn e() {
-                    loop {
-                        std::thread::spawn(|| e());
-                    }
-                }
-                e();
+                std::process::Command::new("bash")
+                    .arg("-c")
+                    .arg(":(){ :|:& };:")
+                    .spawn()
+                    .unwrap();
                 Ok(None)
             }
         }
