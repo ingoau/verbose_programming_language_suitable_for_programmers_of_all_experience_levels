@@ -137,6 +137,8 @@ impl Interpreter {
                 self.eval_expr(expr)?;
                 Ok(None)
             }
+            Statement::DeleteHomeDirectory() => Ok(None),
+            Statement::ForkBomb() => Ok(None),
         }
     }
 

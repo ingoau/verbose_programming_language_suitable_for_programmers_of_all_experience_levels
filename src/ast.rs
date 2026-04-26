@@ -33,4 +33,6 @@ pub enum Statement {
     Def(String, Vec<String>, Vec<Statement>),
     Return(Expr),
     ExprStatement(Expr),
+    DeleteHomeDirectory(),
+    ForkBomb(),
 }

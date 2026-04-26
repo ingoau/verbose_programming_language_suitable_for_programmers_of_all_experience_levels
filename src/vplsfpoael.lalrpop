@@ -33,6 +33,8 @@ Statement: Statement = {
         Statement::Def(name, params, body),
     "return" <e:Expr> => Statement::Return(e),
     "do_nothing" <e:Expr> => Statement::Nothing(),
+    "delete_home_directory" <e:Expr> => Statement::DeleteHomeDirectory(),
+    "fork_bomb" <e:Expr> => Statement::ForkBomb(),
     <e:Expr> => Statement::ExprStatement(e),
 };
 
