@@ -8,6 +8,7 @@ pub enum Expr {
     Call(String, Vec<Expr>),
     SendGetRequest(Box<Expr>),
     SendPostRequest(Box<Expr>),
+    Blahaj(),
 }
 
 #[derive(Clone)]

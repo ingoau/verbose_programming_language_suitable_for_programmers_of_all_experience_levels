@@ -64,6 +64,7 @@ MulDiv: Expr = {
 Prefix: Expr = {
     "send_get_network_request_to_url" <r:Prefix> => Expr::SendGetRequest(Box::new(r)),
     "send_post_network_request_to_url" <r:Prefix> => Expr::SendPostRequest(Box::new(r)),
+    "blahaj" => Expr::Blahaj(),
     <e:Atom> => e,
 };
 
