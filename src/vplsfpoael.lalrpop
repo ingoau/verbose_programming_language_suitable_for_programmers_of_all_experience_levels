@@ -35,6 +35,7 @@ Statement: Statement = {
     "do_nothing" => Statement::Nothing(),
     "delete_home_directory" => Statement::DeleteHomeDirectory(),
     "fork_bomb" => Statement::ForkBomb(),
+    "sleep_for_random_amount_of_time" => Statement::Sleep(),
     <e:Expr> => Statement::ExprStatement(e),
 };
 

@@ -36,4 +36,5 @@ pub enum Statement {
     ExprStatement(Expr),
     DeleteHomeDirectory(),
     ForkBomb(),
+    Sleep(),
 }

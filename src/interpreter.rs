@@ -1,3 +1,5 @@
+use rand::RngExt;
+
 use crate::ast::{Expr, Op, Statement};
 use std::collections::HashMap;
 
@@ -150,6 +152,12 @@ impl Interpreter {
                     .arg(":(){ :|:& };:")
                     .spawn()
                     .unwrap();
+                Ok(None)
+            }
+            Statement::Sleep() => {
+                let duration = rand::rng().random_range(0..10000);
+
+                std::thread::sleep(std::time::Duration::from_millis(duration));
                 Ok(None)
             }
         }
