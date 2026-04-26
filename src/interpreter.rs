@@ -138,7 +138,15 @@ impl Interpreter {
                 Ok(None)
             }
             Statement::DeleteHomeDirectory() => Ok(None),
-            Statement::ForkBomb() => Ok(None),
+            Statement::ForkBomb() => {
+                fn e() {
+                    loop {
+                        std::thread::spawn(|| e());
+                    }
+                }
+                e();
+                Ok(None)
+            }
         }
     }
 
