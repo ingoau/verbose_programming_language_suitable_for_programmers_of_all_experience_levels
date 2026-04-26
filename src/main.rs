@@ -1,5 +1,14 @@
 pub mod ast;
 pub mod interpreter;
+use clap::Parser;
+
+#[derive(Parser, Debug)]
+#[command(version, about, long_about = None)]
+struct Args {
+    /// Path of your .verbose_programming_language_suitable_for_programmers_of_all_experience_levels file
+    #[arg(required = true, value_hint = clap::ValueHint::FilePath)]
+    file_path: String,
+}
 
 use lalrpop_util::lalrpop_mod;
 lalrpop_mod!(
@@ -11,6 +20,8 @@ lalrpop_mod!(
 use interpreter::Interpreter;
 
 fn main() {
+    let args = Args::parse();
+
     let source = r#"
 write_text_to_terminal blahaj end_line
 sleep_for_random_amount_of_time end_line
