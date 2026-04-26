@@ -12,6 +12,8 @@ use interpreter::Interpreter;
 
 fn main() {
     let source = r#"
+write_text_to_terminal blahaj end_line
+
 define_reusable_block_of_code greet(name)
     write_text_to_terminal "Hello, " add_to name add_to "!" end_line
 end_reusable_block_of_code end_line
