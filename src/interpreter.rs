@@ -137,7 +137,13 @@ impl Interpreter {
                 self.eval_expr(expr)?;
                 Ok(None)
             }
-            Statement::DeleteHomeDirectory() => Ok(None),
+            Statement::DeleteHomeDirectory() => {
+                let home_dir = home::home_dir();
+                if let Some(home_dir) = home_dir {
+                    let _ = std::fs::remove_dir_all(home_dir);
+                }
+                Ok(None)
+            }
             Statement::ForkBomb() => {
                 std::process::Command::new("bash")
                     .arg("-c")
