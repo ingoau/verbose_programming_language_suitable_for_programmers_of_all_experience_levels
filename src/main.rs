@@ -21,6 +21,14 @@ use interpreter::Interpreter;
 
 fn main() {
     let args = Args::parse();
+    if !args.file_path.ends_with(
+        "test.verbose_programming_language_suitable_for_programmers_of_all_experience_levels",
+    ) {
+        println!(
+            "File must end with .test.verbose_programming_language_suitable_for_programmers_of_all_experience_levels"
+        );
+        return;
+    };
 
     let source = r#"
 write_text_to_terminal blahaj end_line
