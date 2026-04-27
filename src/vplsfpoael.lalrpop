@@ -40,7 +40,7 @@ Statement: Statement = {
 };
 
 Expr: Expr = {
-    <l:Expr> "==" <r:Compare> => Expr::BinOp(Box::new(l), Op::Eq, Box::new(r)),
+    <l:Expr> "is_equal_to" <r:Compare> => Expr::BinOp(Box::new(l), Op::Eq, Box::new(r)),
     <e:Compare> => e,
 };
 
