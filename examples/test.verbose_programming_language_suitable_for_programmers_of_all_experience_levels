@@ -1,5 +1,7 @@
 start_verbose_programming_language_suitable_for_programmers_of_all_experience_levels_program
 
+single_line_comment This is adapted from the Resolution Rust example
+
 define_reusable_block_of_code greet(name)
     write_text_to_terminal "Hello, " add_to name add_to "!" end_line
 end_reusable_block_of_code end_line
