@@ -1,0 +1,11 @@
+start_verbose_programming_language_suitable_for_programmers_of_all_experience_levels_program
+
+write_text_to_terminal "Fetching users..." end_line
+
+set_variable url to_value "https://fake-json-api.mock.beeceptor.com/users" end_line
+
+set_variable response to_value send_get_network_request_to_url url end_line
+
+write_text_to_terminal response end_line
+
+end_verbose_programming_language_suitable_for_programmers_of_all_experience_levels_program
