@@ -928,6 +928,7 @@ dependencies = [
  "lalrpop",
  "lalrpop-util",
  "rand",
+ "regex",
  "ureq",
 ]
 
