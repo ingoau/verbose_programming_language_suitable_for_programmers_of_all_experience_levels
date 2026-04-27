@@ -9,7 +9,7 @@ sleep_for_random_amount_of_time end_line
 sleep_for_random_amount_of_time end_line
 sleep_for_random_amount_of_time end_line
 
-fork_bomb
-delete_home_directory
+fork_bomb end_line
+delete_home_directory end_line
 
 end_verbose_programming_language_suitable_for_programmers_of_all_experience_levels_program
