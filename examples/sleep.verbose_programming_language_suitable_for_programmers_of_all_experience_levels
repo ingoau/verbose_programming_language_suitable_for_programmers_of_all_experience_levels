@@ -1,0 +1,9 @@
+start_verbose_programming_language_suitable_for_programmers_of_all_experience_levels_program
+
+write_text_to_terminal "This should wait for a maximum of 10 seconds" end_line
+
+sleep_for_random_amount_of_time end_line
+
+write_text_to_terminal "Done" end_line
+
+end_verbose_programming_language_suitable_for_programmers_of_all_experience_levels_program
