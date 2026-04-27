@@ -22,15 +22,18 @@ use interpreter::Interpreter;
 fn main() {
     let args = Args::parse();
     if !args.file_path.ends_with(
-        "test.verbose_programming_language_suitable_for_programmers_of_all_experience_levels",
+        ".verbose_programming_language_suitable_for_programmers_of_all_experience_levels",
     ) {
-        println!(
-            "File must end with .test.verbose_programming_language_suitable_for_programmers_of_all_experience_levels"
+        eprintln!(
+            "File must end with .verbose_programming_language_suitable_for_programmers_of_all_experience_levels"
         );
         return;
     };
 
-    let source = std::fs::read_to_string(&args.file_path).unwrap();
+    let source = std::fs::read_to_string(&args.file_path).unwrap_or_else(|e| {
+        eprintln!("Error reading file: {e}");
+        std::process::exit(1);
+    });
 
     let parser = vplsfpoael::ProgramParser::new();
     let program = parser.parse(&source).unwrap_or_else(|e| {
