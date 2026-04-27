@@ -1,0 +1,19 @@
+start_verbose_programming_language_suitable_for_programmers_of_all_experience_levels_program
+
+single_line_comment This code demostrates all the features of verbose_programming_language_suitable_for_programmers_of_all_experience_levels
+
+single_line_comment Use write_text_to_terminal to write text to the terminal
+write_text_to_terminal "Hello, this is a demo of verbose_programming_language_suitable_for_programmers_of_all_experience_levels" end_line
+
+single_line_comment You can set variables using the set_variable keyword
+set_variable text to_value "This text is storred in a variable" end_line
+single_line_comment Then simply use the variable with a write_text_to_terminal call for example
+write_text_to_terminal text end_line
+
+single_line_comment You can get ascii art of a blahaj using the blahaj keyword
+set_variable blahaj_ascii_art to_value blahaj end_line
+
+single_line_comment And then write it to the terminal
+write_text_to_terminal blahaj_ascii_art end_line
+
+end_verbose_programming_language_suitable_for_programmers_of_all_experience_levels_program
