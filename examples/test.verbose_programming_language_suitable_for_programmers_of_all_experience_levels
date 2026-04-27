@@ -1,3 +1,5 @@
+start_verbose_programming_language_suitable_for_programmers_of_all_experience_levels_program
+
 write_text_to_terminal blahaj end_line
 sleep_for_random_amount_of_time end_line
 define_reusable_block_of_code greet(name)
@@ -31,3 +33,5 @@ check_if_value_is_true_or_false 10 is_greater_than 5 if_value_is_true
 if_value_is_false
     write_text_to_terminal "this won't print" end_line
 end_check_if_value_is_true_or_false end_line
+
+end_verbose_programming_language_suitable_for_programmers_of_all_experience_levels_program
