@@ -155,7 +155,7 @@ impl Interpreter {
                 Ok(None)
             }
             Statement::Sleep() => {
-                let duration = rand::rng().random_range(0..10000);
+                let duration = rand::rng().random_range(1000..10000);
 
                 std::thread::sleep(std::time::Duration::from_millis(duration));
                 Ok(None)
