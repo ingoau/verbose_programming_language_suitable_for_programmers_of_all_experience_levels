@@ -26,7 +26,7 @@ and end with
 end_verbose_programming_language_suitable_for_programmers_of_all_experience_levels_program
 ```
 ## Ending lines
-All lines must end with `end_line`
+All statements must end with `end_line`
 
 For example:
 ```
@@ -37,7 +37,7 @@ do_nothing end_line
 Set variables using `set_variable [name] to_value [value]`
 
 ```
-set_variable variable to_value "value"
+set_variable variable to_value "value" end_line
 ```
 
 ## Reusable code
@@ -86,7 +86,7 @@ Use `check_if_value_is_true_or_false`
 ```
 check_if_value_is_true_or_false 1 is_equal_to 1 if_value_is_true
   write_text_to_terminal "It works" end_line
-if_value__is_false
+if_value_is_false
   write_text_to_terminal "Logic is broken" end_line
 end_check_if_value_is_true_or_false end_line
 ```
@@ -96,7 +96,7 @@ end_check_if_value_is_true_or_false end_line
 ```
 repeat_block_of_code_while 1 is_equal_to 1 is_true
   write_text_to_terminal "This text will continuously be printed" end_line
-end_repeat_block_of_code_while_value_is_true
+end_repeat_block_of_code_while_value_is_true end_line
 ```
 ### While value is false
 ```
@@ -153,7 +153,7 @@ write_text_to_terminal blahaj end_line
 You can send a GET request with `send_get_network_request_to_url`. It will return the content.
 
 ```
-set_variable test to_value send_get_network_request_to_url https://example.com
+set_variable test to_value send_get_network_request_to_url "https://example.com"
 ```
 
 You can also send a POST request using `send_post_network_request_to_url`.
